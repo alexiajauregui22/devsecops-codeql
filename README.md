@@ -10,7 +10,13 @@ This repo integrates **CodeQL (SAST)** into GitHub Actions to detect vulnerabili
 ## Tech stack
 Python · Flask · GitHub Actions · CodeQL
 
-## Next steps
-- DAST with OWASP ZAP integrated in pull requests.
-- Add DAST with OWASP ZAP.
-- Add secret scanning and dependency scanning (SCA).
+## Security controls
+- **SAST:** CodeQL on every pull request, with Copilot Autofix
+- **SCA:** Dependabot alerts, security updates and weekly version updates
+- **DAST:** OWASP ZAP baseline scan on every pull request
+- **Secrets:** Secret scanning + push protection
+- **Governance:** Branch ruleset requiring PRs and CodeQL results on main
+
+## Results
+ZAP initially found 2 medium and 6 low findings (missing security headers).
+After adding CSP, anti-clickjacking and cross-origin headers, all were resolved.
